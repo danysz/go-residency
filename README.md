@@ -28,18 +28,18 @@ Multi-region architectures often fall into a compliance trap: to route a user or
 
 ```mermaid
 flowchart LR
-    Client["Client / Browser"] -->|"1. GET /v1/regions\nGET /v1/resolve/user (Bearer JWT)\nGET /v1/resolve/domain?host=...\nGET /v1/resolve/link/{code}"| Discovery["Global Discovery Plane\n(server.Server)"]
+    Client["Client / Browser"] -->|"GET /v1/regions<br/>GET /v1/resolve/user (Bearer JWT)<br/>GET /v1/resolve/domain?host=...<br/>GET /v1/resolve/link/{code}"| Discovery["Global Discovery Plane<br/>server.Server"]
 
-    Discovery <-->|"Verify JWT via JWKS"| IdP["Firebase Auth / OIDC JWKS\n(auth.JWKSVerifier)"]
-    Discovery <-->|"Read / Write Opaque Bindings"| Store["Backing Store\nFirestore / Postgres / Memory"]
+    Discovery <-->|"Verify JWT via JWKS"| IdP["Firebase Auth / OIDC JWKS<br/>auth.JWKSVerifier"]
+    Discovery <-->|"Read / Write Opaque Bindings"| Store["Backing Store<br/>Firestore / Postgres / Memory"]
 
-    CellIL["Regional Cell: il\nmiddleware.New(&quot;il&quot;)"] -->|"HMAC-SHA256 Signed\nPUT /v1/bindings/..."| Discovery
-    CellEU["Regional Cell: eu\nmiddleware.New(&quot;eu&quot;)"] -->|"HMAC-SHA256 Signed\nPUT /v1/bindings/..."| Discovery
-    CellUS["Regional Cell: us\nmiddleware.New(&quot;us&quot;)"] -->|"HMAC-SHA256 Signed\nPUT /v1/bindings/..."| Discovery
+    CellIL["Regional Cell: il<br/>middleware + client SDK"] -->|"HMAC-SHA256 Signed<br/>PUT /v1/bindings/..."| Discovery
+    CellEU["Regional Cell: eu<br/>middleware + client SDK"] -->|"HMAC-SHA256 Signed<br/>PUT /v1/bindings/..."| Discovery
+    CellUS["Regional Cell: us<br/>middleware + client SDK"] -->|"HMAC-SHA256 Signed<br/>PUT /v1/bindings/..."| Discovery
 
-    Client -->|"X-Expected-Region: il\n<- X-Data-Region: il"| CellIL
-    Client -->|"X-Expected-Region: eu\n<- X-Data-Region: eu"| CellEU
-    Client -->|"X-Expected-Region: us\n<- X-Data-Region: us"| CellUS
+    Client -->|"X-Expected-Region: il<br/>Response: X-Data-Region: il"| CellIL
+    Client -->|"X-Expected-Region: eu<br/>Response: X-Data-Region: eu"| CellEU
+    Client -->|"X-Expected-Region: us<br/>Response: X-Data-Region: us"| CellUS
 ```
 
 ---

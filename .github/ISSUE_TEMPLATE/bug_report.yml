@@ -1,0 +1,59 @@
+name: Bug Report
+description: File a bug report for go-residency
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug!
+        **Security & Privacy Notice:** Do not include HMAC secrets, bearer tokens, or any PII in this report. For security vulnerabilities, use [GitHub Security Advisories](https://github.com/danysz/go-residency/security/advisories/new) instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of what the bug is and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction Steps
+      description: Minimal steps, code snippet, or test case to reproduce the behavior.
+      placeholder: |
+        1. Configure ...
+        2. Call ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: go-version
+    attributes:
+      label: Go Version
+      description: Output of `go version`
+      placeholder: "go1.24.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package Affected
+      description: Which package or component is affected?
+      options:
+        - root (residency / tokens)
+        - auth
+        - client
+        - hmacauth
+        - middleware
+        - server
+        - store
+        - cmd/residency-server
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment & Logs
+      description: OS/arch, store backend, and sanitized error output or test failure logs (no secrets or PII).
+      render: shell

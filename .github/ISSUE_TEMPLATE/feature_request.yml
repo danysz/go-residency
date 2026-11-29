@@ -1,0 +1,53 @@
+name: Feature Request
+description: Suggest an improvement or new capability for go-residency
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a feature! Note that `go-residency` enforces **Zero-PII** isolation in the global discovery plane and uses **only the Go standard library**.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: Describe the use case or limitation you are trying to solve.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the API, configuration, or behavior you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Describe any workarounds or alternative designs you considered.
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package Affected
+      options:
+        - root (residency / tokens)
+        - auth
+        - client
+        - hmacauth
+        - middleware
+        - server
+        - store
+        - cmd/residency-server
+        - new package / cross-cutting
+    validations:
+      required: true
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Design Alignment
+      options:
+        - label: This proposal preserves strict Zero-PII isolation (opaque identifiers only).
+          required: true
+        - label: This proposal can be implemented using only the Go standard library.
+          required: true
